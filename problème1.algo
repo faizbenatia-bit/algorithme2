@@ -1,9 +1,9 @@
-ALGORITHM algorithm_name
+ALGORITHM somme-elements-non-communs
 VAR
     n1,n2,somme:INTEGER;
     trouve:=false;
-    T1 : ARRAY_OF INTEGER[length];
-    T2 : ARRAY_OF INTEGER[length];
+    T1 : ARRAY_OF INTEGER[100];
+    T2 : ARRAY_OF INTEGER[100];
 BEGIN
     write("Enter the size of the first array: ");
     read(n1);
