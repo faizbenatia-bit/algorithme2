@@ -1,0 +1,54 @@
+ALGORITHM algorithm_name
+VAR
+    n1,n2,somme:INTEGER;
+    trouve:=false;
+    T1 : ARRAY_OF INTEGER[length];
+    T2 : ARRAY_OF INTEGER[length];
+BEGIN
+    write("Enter the size of the first array: ");
+    read(n1);
+    write("Enter the size of the second array: ");
+    read(n2);
+
+    for i:=0 to n1-1 do
+        write("Enter element ", i, " of the first array: ");
+        read(T1[i]);
+    endfor;
+
+    for i:=0 to n2-1 do
+        write("Enter element ", i, " of the second array: ");
+        read(T2[i]);
+    endfor;
+
+    somme:=0;
+
+    for i:=0 to n1-1 do
+     trouve:=false;
+        for j:=0 to n2-1 do
+            if T1[i] = T2[j] then
+                trouve:=true;
+                break;
+            endif;
+        endfor;
+
+        if trouve = false then
+            somme := somme + T1[i];
+        endif;  
+    endfor;
+
+ for i:=0 to n2-1 do
+     trouve:=false;
+        for j:=0 to n1-1 do
+            if T2[i] = T1[j] then
+                trouve:=true;
+                break;
+            endif;
+        endfor;
+
+        if trouve = false then
+            somme := somme + T2[i];
+        endif;  
+    endfor;
+
+ write("The sum of elements that are not in both arrays is: ", somme);
+END

@@ -1,0 +1,31 @@
+PROCEDURE dot_product(v1,v2: VECTOR; VAR ps: REAL ,VAR i: INTEGER)
+
+BEGIN
+    ps := 0;
+    FOR i := 1 TO N DO
+        ps := ps + v1[i] * v2[i];
+    END FOR;
+END
+
+ALGORITHM orthogonalite
+VAR
+    ncouples,n,i,j,ps:=INTEGER;
+    v1,v2 : ARRAY_OF INTEGER[100];
+BEGIN
+    READ(ncouples); 
+    FOR i FROM 1 TO ncouples STEP 1  DO
+        READ(n);
+        FOR j FROM 1 TO n STEP 1 DO
+            READ(v1[j]);
+        END_FOR;
+        FOR j FROM 1 TO n STEP 1 DO
+            READ(v2[j]);
+        END_FOR;
+        dot_product(v1,v2,ps,i);
+        IF ps = 0 THEN
+            WRITE("Les vecteurs sont orthogonaux");
+        ELSE
+            WRITE("Les vecteurs ne sont pas orthogonaux");
+        END_IF;
+    END_FOR
+END
